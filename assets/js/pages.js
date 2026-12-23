@@ -8,7 +8,8 @@ const NAVS = {
 };
 const card = (title, body, cls) => `<div class="card ${cls || ""}">${title ? `<h3>${title}</h3>` : ""}${body}</div>`;
 const kpi = (label, value, delta) => `<div class="card kpi"><div class="label">${label}</div><div class="value">${value}</div>${delta || ""}</div>`;
-const deltaTxt = (now, prev, invert) => { if (prev == null) return ""; const d = now - prev; if (!d) return `<div class="delta muted">no change vs previous run</div>`; const up = d > 0; return `<div class="delta ${(up ^ !!invert) ? "up" : "down"}">${up ? "▲" : "▼"} ${fmtN(Math.abs(d))} vs ${dateLabel(prevKey(APP.date))}</div>` };
+/* Tier counts are fixed shares of the grid by design, so show which cells moved in or out of the High tier, not the count difference. */
+const swapTxt = (D, Dp, f) => { if (!Dp) return ""; let a = 0, b = 0; for (const i of IDX[APP.region]) { const n = D[f][i] === 2, o = Dp[f][i] === 2; if (n && !o) a++; else if (o && !n) b++ } return `<div class="delta muted">${a || b ? `${fmtN(a)} new, ${fmtN(b)} left` : "same cells as"} ${a || b ? "vs " : ""}${dateLabel(prevKey(APP.date))}</div>` };
 const srcLine = D => DATA.daily ? `${D.info.physics === "forecast" ? "🔮 LSTM v5 prediction on Copernicus <b>forecast</b> ocean physics" : "🛰️ LSTM v5 prediction on Copernicus <b>analysis</b> ocean physics"} · ${dateLabel(D.key, true)}` : `LSTM v5 model output (${esc(AQ_LSTM.base.label)}). Run the daily inference notebook to load the latest dates.`;
 
 /* ---------- shared: date strip (real model runs; no animation) ---------- */
@@ -97,9 +98,9 @@ const alertHTML = list => list.map(a => `<div class="alert ${a[0]}"><b>${a[1]}</
 /* =================== PAGES =================== */
 const PAGES = {};
 PAGES.overview = c => {
-  const D = APP.D(), S = regionStats(D, APP.region), pk = prevKey(APP.date), Sp = pk ? regionStats(day(pk), APP.region) : null, hs = hotspotList(D, APP.region, 10, APP.region === "IO" || APP.region === "ALL" ? 250 : 120);
+  const D = APP.D(), S = regionStats(D, APP.region), pk = prevKey(APP.date), Dp = pk ? day(pk) : null, Sp = Dp ? regionStats(Dp, APP.region) : null, hs = hotspotList(D, APP.region, 10, APP.region === "IO" || APP.region === "ALL" ? 250 : 120);
   const plan = APP.role === "GOVERNMENT" ? APP.plan() : null;
-  c.innerHTML = `<div class="grid kpis">${kpi("Grid cells", fmtN(S.master))}${kpi("High hotspot cells", fmtN(S.hi), deltaTxt(S.hi, Sp && Sp.hi))}${kpi("High-risk cells", fmtN(S.rhi), deltaTxt(S.rhi, Sp && Sp.rhi))}${plan ? kpi("Cleanup sites (GA plan)", plan.sel.length, `<div class="delta muted">${plan.trips.length} vessel trips</div>`) : kpi("Mean density index", S.mean.toFixed(4), Sp ? `<div class="delta ${S.mean > Sp.mean ? "up" : "down"}">${S.mean > Sp.mean ? "▲" : "▼"} ${Math.abs((S.mean - Sp.mean) / Sp.mean * 100).toFixed(1)}% vs ${dateLabel(prevKey(APP.date))}</div>` : "")}</div>
+  c.innerHTML = `<div class="grid kpis">${kpi("Grid cells", fmtN(S.master))}${kpi("High hotspot cells", fmtN(S.hi), swapTxt(D, Dp, "tier"))}${kpi("High-risk cells", fmtN(S.rhi), swapTxt(D, Dp, "rtier"))}${plan ? kpi("Cleanup sites (GA plan)", plan.sel.length, `<div class="delta muted">${plan.trips.length} vessel trips</div>`) : kpi("Mean density index", S.mean.toFixed(4), Sp ? Math.abs((S.mean - Sp.mean) / Sp.mean * 100) < .05 ? `<div class="delta muted">almost no change vs ${dateLabel(prevKey(APP.date))}</div>` : `<div class="delta ${S.mean > Sp.mean ? "up" : "down"}">${S.mean > Sp.mean ? "▲" : "▼"} ${Math.abs((S.mean - Sp.mean) / Sp.mean * 100).toFixed(1)}% vs ${dateLabel(prevKey(APP.date))}</div>` : "")}</div>
   <div class="section">${card("", dayStrip())}</div>
   <div class="section grid two"><div class="card"><h3>Indian Ocean Pollution Intelligence</h3><div class="mapwrap"><div id="map" class="map"></div>${legendTier()}</div><div class="footer-note">${srcLine(D)}</div></div>
   <div class="card"><h3>Decision Snapshot</h3><p><b>Region:</b> ${REGN[APP.region]} · <b>Date:</b> ${dateLabel(APP.date, true)}</p><p><b>Scored cells:</b> ${fmtN(S.n)} · <b>Medium hotspots:</b> ${fmtN(S.med)} · <b>Medium-risk:</b> ${fmtN(S.rmed)}</p>
