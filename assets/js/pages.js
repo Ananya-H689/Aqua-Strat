@@ -9,7 +9,7 @@ const NAVS = {
 const card = (title, body, cls) => `<div class="card ${cls || ""}">${title ? `<h3>${title}</h3>` : ""}${body}</div>`;
 const kpi = (label, value, delta) => `<div class="card kpi"><div class="label">${label}</div><div class="value">${value}</div>${delta || ""}</div>`;
 /* Tier counts are fixed shares of the grid by design, so show which cells moved in or out of the High tier, not the count difference. */
-const swapTxt = (D, Dp, f) => { if (!Dp) return ""; let a = 0, b = 0; for (const i of IDX[APP.region]) { const n = D[f][i] === 2, o = Dp[f][i] === 2; if (n && !o) a++; else if (o && !n) b++ } return `<div class="delta muted">${a || b ? `${fmtN(a)} new, ${fmtN(b)} left` : "same cells as"} ${a || b ? "vs " : ""}${dateLabel(prevKey(APP.date))}</div>` };
+const swapTxt = (D, Dp, f) => { if (!Dp) return ""; let a = 0, b = 0; for (const i of IDX[APP.region]) { const n = D[f][i] === 2, o = Dp[f][i] === 2; if (n && !o) a++; else if (o && !n) b++ } return (d => a || b ? `<div class="delta muted"><span class="delta up">▲ ${fmtN(a)} new</span> &nbsp;<span class="delta down">▼ ${fmtN(b)} left</span> vs ${d}</div>` : `<div class="delta muted">same cells as ${d}</div>`)(dateLabel(prevKey(APP.date))) };
 const srcLine = D => DATA.daily ? `${D.info.physics === "forecast" ? "🔮 LSTM v5 prediction on Copernicus <b>forecast</b> ocean physics" : "🛰️ LSTM v5 prediction on Copernicus <b>analysis</b> ocean physics"} · ${dateLabel(D.key, true)}` : `LSTM v5 model output (${esc(AQ_LSTM.base.label)}). Run the daily inference notebook to load the latest dates.`;
 
 /* ---------- shared: date strip (real model runs; no animation) ---------- */
