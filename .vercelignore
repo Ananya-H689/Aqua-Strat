@@ -3,3 +3,4 @@
 pipeline
 models/aqua_strat_best_v7.pt
 models/aqua_strat_lstm_v5.keras
+tests

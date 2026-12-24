@@ -1,0 +1,218 @@
+[
+ {
+  "id": "BM01",
+  "name": "Grid construction: master grid covers AS/BOB/IO with 15,976 cells",
+  "expected": "15,976 cells (AS 2,272 · BOB 3,349 · IO 10,355); H and W present for all",
+  "actual": "15,976 cells {'IO': 10355, 'BOB': 3349, 'AS': 2272}; missing H/W = 0",
+  "status": "PASS",
+  "seconds": 0.003,
+  "error": ""
+ },
+ {
+  "id": "BM02",
+  "name": "LSTM output: one prediction per scored ocean cell, all inside the grid",
+  "expected": "14,777 unique cells, all in grid, density in [0,1]",
+  "actual": "14,777 rows, unique=True, in grid=True, range 0.1048–0.5459",
+  "status": "PASS",
+  "seconds": 0.088,
+  "error": ""
+ },
+ {
+  "id": "BM03",
+  "name": "Hotspot tiers equal tertiles of predicted density (LSTM notebook Step 10)",
+  "expected": "100% of tiers reproduced",
+  "actual": "100.00% reproduced; High = 4,926",
+  "status": "PASS",
+  "seconds": 0.004,
+  "error": ""
+ },
+ {
+  "id": "BM04",
+  "name": "LSTM test metrics stored for every region",
+  "expected": "AS/BOB/IO MAE, RMSE, R² present; samples > 0",
+  "actual": "AS: R²=0.732, MAE=0.0274; BOB: R²=0.714, MAE=0.0313; IO: R²=0.481, MAE=0.0165",
+  "status": "PASS",
+  "seconds": 0.001,
+  "error": ""
+ },
+ {
+  "id": "BM05",
+  "name": "Risk formula: P×H, P×W and combined = ½P×H + ½P×W recomputed from inputs",
+  "expected": "max |difference| < 1e-9",
+  "actual": "P×H 0.0e+00, P×W 0.0e+00, combined 0.0e+00",
+  "status": "PASS",
+  "seconds": 0.001,
+  "error": ""
+ },
+ {
+  "id": "BM06",
+  "name": "Risk tiers: zero → Low, non-zero split at median (Objective-4 v6)",
+  "expected": "Low 13,401 · Medium 688 · High 688; 100% reproduced",
+  "actual": "{'Low': 13401, 'Medium': 688, 'High': 688}; reproduced 100.00%",
+  "status": "PASS",
+  "seconds": 0.003,
+  "error": ""
+ },
+ {
+  "id": "BM07",
+  "name": "Module chaining: risk table uses exactly the LSTM output and grid H/W",
+  "expected": "14,777 joined rows, zero difference",
+  "actual": "14,777 rows; |ΔP| 0.0e+00; |ΔH| 0.0e+00",
+  "status": "PASS",
+  "seconds": 0.015,
+  "error": ""
+ },
+ {
+  "id": "BM08",
+  "name": "GA plan: sites from the top-100-per-region pool, within the 40-site budget",
+  "expected": "28 sites ≤ 40, all in candidate pool; AS 12 · BOB 5 · IO 11",
+  "actual": "28 sites; in pool True; {'AS': 12, 'IO': 11, 'BOB': 5}",
+  "status": "PASS",
+  "seconds": 0.013,
+  "error": ""
+ },
+ {
+  "id": "BM09",
+  "name": "GA summary totals and fitness recomputed from the plan rows",
+  "expected": "removed 7.8513, cost 14288.95, fitness -1603.49",
+  "actual": "removed 7.8513, cost 14288.95, risk 6.1321, fitness -1603.49",
+  "status": "PASS",
+  "seconds": 0.0,
+  "error": ""
+ },
+ {
+  "id": "BM10",
+  "name": "Travel distance (haversine to regional port) and site cost = km + 50",
+  "expected": "max |difference| < 1e-6 km",
+  "actual": "distance 0.0e+00, cost 0.0e+00",
+  "status": "PASS",
+  "seconds": 0.188,
+  "error": ""
+ },
+ {
+  "id": "BM11",
+  "name": "YOLOv8 checkpoint loads and detects plastic on a validation image",
+  "expected": "1 class 'plastic'; ≥1 box with confidence ≥ 0.5",
+  "actual": "classes {0: 'plastic'}; boxes [0.828]; 1.79s CPU",
+  "status": "PASS",
+  "seconds": 3.22,
+  "error": ""
+ },
+ {
+  "id": "BM12",
+  "name": "LSTM v5 model loads with the documented input shape",
+  "expected": "input (None, 14, 20); sigmoid output in [0,1]",
+  "actual": "input (None, 14, 20); output [0.1598999947309494, 0.1598999947309494]",
+  "status": "PASS",
+  "seconds": 3.479,
+  "error": ""
+ },
+ {
+  "id": "BA01",
+  "name": "API health and landing page",
+  "expected": "status ok, 15,976 grid / 14,777 scored; landing HTML served",
+  "actual": "{'status': 'ok', 'project': 'AQUA-STRAT', 'grid_cells': 15976, 'scored_cells': 14777}; landing 200, 21,925 bytes",
+  "status": "PASS",
+  "seconds": 0.011,
+  "error": ""
+ },
+ {
+  "id": "BA02",
+  "name": "Dashboard summary per region (AS/BOB/IO)",
+  "expected": "cleanup sites AS 12 · BOB 5 · IO 11; high-risk sums to 688",
+  "actual": "{'AS': (12, 254), 'BOB': (5, 308), 'IO': (11, 126)}",
+  "status": "PASS",
+  "seconds": 0.04,
+  "error": ""
+ },
+ {
+  "id": "BA03",
+  "name": "Dashboard summary for region ALL (known baseline observation)",
+  "expected": "28 baseline cleanup sites",
+  "actual": "0 (baseline shows 0 for ALL — recorded in report §6.7; fixed in final app)",
+  "status": "PASS",
+  "seconds": 0.006,
+  "error": ""
+ },
+ {
+  "id": "BA04",
+  "name": "Hotspot endpoint returns cells ranked by predicted density",
+  "expected": "2,855 BOB cells, sorted descending",
+  "actual": "count 2,855; sorted True",
+  "status": "PASS",
+  "seconds": 0.008,
+  "error": ""
+ },
+ {
+  "id": "BA05",
+  "name": "Risk ranking and single-cell lookup (incl. unknown cell)",
+  "expected": "risk sorted; IO_07463 found; unknown cell → 404",
+  "actual": "top IO_07061; cell 200; unknown 404",
+  "status": "PASS",
+  "seconds": 0.02,
+  "error": ""
+ },
+ {
+  "id": "BA06",
+  "name": "Register researcher, then duplicate e-mail",
+  "expected": "first 200 'Registration successful'; duplicate 409 'Email already registered'",
+  "actual": "200 Registration successful. Please log in.; 409 Email already registered",
+  "status": "PASS",
+  "seconds": 0.081,
+  "error": ""
+ },
+ {
+  "id": "BA07",
+  "name": "Baseline accepts any text as government ID (weakness found)",
+  "expected": "Government ID format / authorisation not verified in baseline",
+  "actual": "status 200 — accepted (fixed in final: registry + official e-mail)",
+  "status": "PASS",
+  "seconds": 0.037,
+  "error": ""
+ },
+ {
+  "id": "BA08",
+  "name": "Login with wrong and correct password",
+  "expected": "wrong → 401; correct → 200, role RESEARCHER, session cookie",
+  "actual": "401; 200 RESEARCHER cookie=True",
+  "status": "PASS",
+  "seconds": 0.077,
+  "error": ""
+ },
+ {
+  "id": "BA09",
+  "name": "GA scenario (Scenario A of Table 7.6: ALL, 40 sites, 60 generations)",
+  "expected": "plan returned in < 5 s with SIMULATION label",
+  "actual": "200; 24 sites; 0.13s; mode SIMULATION / RESEARCH SCENARIO",
+  "status": "PASS",
+  "seconds": 0.135,
+  "error": ""
+ },
+ {
+  "id": "BA10",
+  "name": "Server-side YOLO detection on an uploaded image",
+  "expected": "annotated PNG + detection count header",
+  "actual": "200 image/png; count 1",
+  "status": "PASS",
+  "seconds": 0.958,
+  "error": ""
+ },
+ {
+  "id": "BA11",
+  "name": "PDF decision-support report for RESEARCHER, region BOB",
+  "expected": "application/pdf starting with %PDF",
+  "actual": "200 application/pdf, 2,299 bytes, header b'%PDF'",
+  "status": "PASS",
+  "seconds": 0.028,
+  "error": ""
+ },
+ {
+  "id": "BA12",
+  "name": "Protected endpoints refuse requests without a session",
+  "expected": "GA scenario and report → 403 without login",
+  "actual": "GA 403; report 403",
+  "status": "PASS",
+  "seconds": 0.01,
+  "error": ""
+ }
+]

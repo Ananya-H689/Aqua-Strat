@@ -1,0 +1,344 @@
+[
+ {
+  "id": "FA01",
+  "name": "App opens by double-click (file://) with no server",
+  "expected": "landing visible < 3 s; data badge shows the real daily run; 0 errors",
+  "actual": "190 ms; badge \"🛰️ LSTM daily predictions available: 05 Oct → 06 Nov 2026\"; errors 0",
+  "status": "PASS",
+  "seconds": 0.463,
+  "error": ""
+ },
+ {
+  "id": "FA02",
+  "name": "Daily LSTM run decoded in the browser",
+  "expected": "33 dates (05 Oct → 06 Nov 2026), 14,777 cells, default date = today (or nearest run date)",
+  "actual": "{\"n\":33,\"f\":\"2026-10-05\",\"l\":\"2026-11-06\",\"cells\":14777,\"def\":\"2026-11-06\",\"src\":\"bundled\",\"ph\":{\"analysis\":24,\"forecast\":9}}",
+  "status": "PASS",
+  "seconds": 0.004,
+  "error": ""
+ },
+ {
+  "id": "FA03",
+  "name": "Hotspot tiers in app = LSTM notebook tiers (v5 output)",
+  "expected": "all cells identical except exact ties at the tertile cut-off caused by 6-dp storage (|P − cut| ≤ 1e-6)",
+  "actual": "14753/14777 identical (99.84%); 24 cells within 1e-6 of a tertile cut-off (6-dp rounding ties); other differences 0",
+  "status": "PASS",
+  "seconds": 0.268,
+  "error": ""
+ },
+ {
+  "id": "FA04",
+  "name": "Ecological risk in app = Objective-4 notebook (P×H, P×W, combined tier)",
+  "expected": "max |Δrisk| ≤ 5e-5 (H, W stored at 4 dp); 14,777 combined tiers identical (13,401 / 688 / 688)",
+  "actual": "max |Δ| 2.5e-5; tiers identical 14777/14777; {\"Low\":13401,\"Medium\":688,\"High\":688}",
+  "status": "PASS",
+  "seconds": 0.348,
+  "error": ""
+ },
+ {
+  "id": "FA05",
+  "name": "GA in notebook mode reproduces Objective-4 plan (v5 output)",
+  "expected": "similar size to the notebook (28 sites; AS 12 / IO 11 / BOB 5); same fitness scale (−1603)",
+  "actual": "29 sites {\"AS\":18,\"BOB\":3,\"IO\":8}; removed 8.389 (nb 7.851); cost 15100 (nb 14289); risk 6.911 (nb 6.132); fitness -1702.5 (nb −1603.5); 99 ms",
+  "status": "PASS",
+  "seconds": 0.107,
+  "error": ""
+ },
+ {
+  "id": "FA06",
+  "name": "Changing the date changes every output (real model dates)",
+  "expected": "overview figures differ for 05 Oct, 27 Oct, 06 Nov",
+  "actual": "2026-10-05: mean 0.12338, high-risk 688; 2026-10-27: mean 0.12073, high-risk 688; 2026-11-06: mean 0.12041, high-risk 688",
+  "status": "PASS",
+  "seconds": 2.323,
+  "error": ""
+ },
+ {
+  "id": "FA07",
+  "name": "Deterministic: same date + same settings → identical plan",
+  "expected": "two runs give identical site list; a different date gives a different plan",
+  "actual": "repeat identical true; 27 Oct vs 06 Nov differ true; sites 43,51; fitness -571.0,-544.8",
+  "status": "PASS",
+  "seconds": 0.32,
+  "error": ""
+ },
+ {
+  "id": "FA08",
+  "name": "No play/animation slider — dates are discrete model outputs",
+  "expected": "date selector lists dated runs with physics source (analysis / forecast); no autoplay control",
+  "actual": "options e.g. [\"05 Oct 2026\",\"06 Oct 2026\",\"07 Oct 2026\"]; play control false",
+  "status": "PASS",
+  "seconds": 0.007,
+  "error": ""
+ },
+ {
+  "id": "FA09",
+  "name": "Area search — towns, beaches, aliases, grid IDs, coordinates, nonsense",
+  "expected": "every valid query returns the right place; nonsense returns nothing",
+  "actual": "Udupi → Udupi (Town · Karnataka · India); Bhimavaram → Bhimavaram (Town · Andhra Pradesh · India); vizag rk beach → RK Beach (Ramakrishna) (Beach · Andhra Pradesh); Mangalore → Mangaluru (Town · Karnataka · India); kovalam beach → Kovalam Beach (Beach · Kerala); AS_00120 → AS_00120 (Grid cell · Arabian Sea); 12.9,74.8 → 12.900°, 74.800° (Coordinates); qwxzzv → —",
+  "status": "PASS",
+  "seconds": 0.033,
+  "error": ""
+ },
+ {
+  "id": "FA10",
+  "name": "Area search UI — typing, suggestions, Enter selects, area summary",
+  "expected": "suggestions appear while typing; Enter sets area with cells inside radius",
+  "actual": "suggest \"UdupiTown · Karnataka · IndiaDusiTown · Tamil Nadu · India\"; area {\"n\":\"Udupi\",\"c\":4,\"km\":50}",
+  "status": "PASS",
+  "seconds": 2.363,
+  "error": ""
+ },
+ {
+  "id": "FA11",
+  "name": "Beach Safety follows the selected area",
+  "expected": "beach list changes with area; statuses are mixed (not all \"Avoid\")",
+  "actual": "Udupi: Panambur Beach\nKarnataka, Surathkal Beach\nKarnataka, Kaup Beach\nKarnataka, Malpe Beach\nKarnataka | Vizag: RK Beach (Ramakrishna)\nAndhra Pradesh, Yarada Beach\nAndhra Pradesh, Rushikonda Beach\nAndhra Pradesh, Elamanchili\nAndhra Pradesh | all 54 beaches on 27 Oct: {\"Caution\":11,\"Safe\":26,\"Avoid\":12}",
+  "status": "PASS",
+  "seconds": 1.894,
+  "error": ""
+ },
+ {
+  "id": "FA12",
+  "name": "Alerts follow the selected area",
+  "expected": "alert text names the area; Udupi and Vizag alerts differ",
+  "actual": "Udupi: No significant alerts near Udupi || Vizag: Moderate plastic accumulation near RK Beach (Ramakrishna)",
+  "status": "PASS",
+  "seconds": 0.834,
+  "error": ""
+ },
+ {
+  "id": "FA13",
+  "name": "Sighting report validation (11 cases)",
+  "expected": "valid accepted; each invalid case rejected with the right field",
+  "actual": "valid report: none; no location: loc (\"Pick a location from the suggestions, click the map, or ente\"); inland (Bengaluru): loc (\"This location is outside the monitored coastline / ocean gri\"); gibberish text: desc (\"The description does not look like real text — please descri\"); abusive text: desc (\"Please keep the report factual and respectful — abusive lang\"); blames a person: desc (\"Please describe the debris, not individuals — do not name or\"); no debris words: desc (\"Describe the debris itself (e.g. plastic bottles, fishing ne\"); future date: when (\"Date/time cannot be in the future.\"); older than 30 days: when (\"Only sightings from the last 30 days are accepted.\"); bad contact: contact (\"Enter a valid e-mail or 10-digit Indian mobile number (or le\"); no consent: consent (\"Please confirm the report is genuine.\")",
+  "status": "PASS",
+  "seconds": 0.019,
+  "error": ""
+ },
+ {
+  "id": "FA14",
+  "name": "Sighting submit end-to-end + duplicate block",
+  "expected": "valid report saved with grid cell; same report again within 2 h rejected",
+  "actual": "saved [\"RK Beach (Ramakrishna) | cell BOB_02982 | pending\"]; 2nd attempt: \"A similar report for this place and category was already submitted in the last 2 hours.\"",
+  "status": "PASS",
+  "seconds": 3.454,
+  "error": ""
+ },
+ {
+  "id": "FA15",
+  "name": "Government registration — ID format, registry, official e-mail",
+  "expected": "only registry ID + .gov.in/.nic.in e-mail accepted",
+  "actual": "abc / x@karnataka.gov.in → REJECT (Government employee ID must look like GOV-KA-FIS-1001 (GOV-s); GOV-XX-FIS-1001 / x@karnataka.gov.in → REJECT (Government employee ID must look like GOV-KA-FIS-1001 (GOV-s); GOV-KA-FIS-9999 / x@karnataka.gov.in → REJECT (This employee ID is not in the authorised officer registry.); GOV-KA-FIS-1002 / ananya@gmail.com → REJECT (Use your official government e-mail (…@<dept>.gov.in or …@ni); GOV-KA-FIS-1002 / ananya@karnataka.gov.in → ACCEPT (✅ Account verified and created. Please log in.); GOV-KA-FIS-1001 / other@karnataka.gov.in → REJECT (This ID is already linked to another account.)",
+  "status": "PASS",
+  "seconds": 0.003,
+  "error": ""
+ },
+ {
+  "id": "FA16",
+  "name": "Researcher registration — ORCID checksum / VTU USN, academic e-mail",
+  "expected": "valid ORCID & USN accepted; bad checksum, bad format, gmail rejected",
+  "actual": "0000-0002-1825-0098 / a1@mite.ac.in → REJECT (ORCID iD checksum is invalid — please re-check the last digi); 0000-0001-5109-3700 / a2@mite.ac.in → ACCEPT (✅ Account verified and created. Please log in.); 4mt22cs001 / a3@mite.ac.in → ACCEPT (✅ Account verified and created. Please log in.); MITE123 / a4@mite.ac.in → REJECT (Researcher / scholar ID must be an ORCID iD (0000-0002-1825-); 4MT22CS002 / a5@gmail.com → REJECT (Use your institutional e-mail (…@<institute>.ac.in / .edu / ); 4MT22CS002 / a5@iisc.ac.in → ACCEPT (✅ Account verified and created. Please log in.)",
+  "status": "PASS",
+  "seconds": 0.003,
+  "error": ""
+ },
+ {
+  "id": "FA17",
+  "name": "Password policy, confirmation, duplicate e-mail / ID",
+  "expected": "weak, mismatched and duplicate registrations rejected",
+  "actual": "weak pw: REJECT (Password needs 8+ characters with upper-case, lowe); mismatch: REJECT (Passwords do not match.); dup e-mail: REJECT (This e-mail is already registered.); dup ID: REJECT (This ID is already linked to another account.); bad name: REJECT (Enter your full name (letters only).)",
+  "status": "PASS",
+  "seconds": 0.002,
+  "error": ""
+ },
+ {
+  "id": "FA18",
+  "name": "Login checks + passwords stored only as SHA-256 hashes",
+  "expected": "wrong pw / wrong ID / wrong role rejected; correct login accepted; no plain password in storage",
+  "actual": "wrong pw false, wrong ID false, wrong role false, correct true; plain pw stored false; SHA-256 test vector true",
+  "status": "PASS",
+  "seconds": 0.002,
+  "error": ""
+ },
+ {
+  "id": "FA19",
+  "name": "Lockout after 5 failed logins (60 s)",
+  "expected": "6th attempt blocked even with the right password",
+  "actual": "false — \"Too many attempts — try again in 60 s.\"",
+  "status": "PASS",
+  "seconds": 0.001,
+  "error": ""
+ },
+ {
+  "id": "FA20",
+  "name": "Typing works in login fields (keyboard, not paste)",
+  "expected": "typed text equals field value; login succeeds via Enter",
+  "actual": "fields [\"officer.fisheries@karnataka.gov.in\",\"gov-ka-fis-1001\",9]; role \"GOVERNMENT · Demo Fisheries Officer\"",
+  "status": "PASS",
+  "seconds": 2.617,
+  "error": ""
+ },
+ {
+  "id": "FA21",
+  "name": "Role menus (Public 7 / Researcher 9 / Government 12)",
+  "expected": "Researcher has no Cleanup Planner; Government has every page incl. planner",
+  "actual": "PUBLIC (7): overview, area, beach, alerts, sighting, hotspots, risk | RESEARCHER (9): overview, area, hotspots, forecast, risk, fdi, detector, data, reports | GOVERNMENT (12): overview, area, hotspots, forecast, risk, fdi, detector, ga, advisories, sightings, data, reports",
+  "status": "PASS",
+  "seconds": 0.004,
+  "error": ""
+ },
+ {
+  "id": "FA22",
+  "name": "All government pages render",
+  "expected": "each page renders content; < 2 s per page; 0 script errors",
+  "actual": "overview 582ms, area 551ms, hotspots 598ms, forecast 586ms, risk 615ms, fdi 560ms, detector 506ms, ga 996ms, advisories 651ms, sightings 604ms, data 485ms, reports 485ms; errors 0; planner controls on: ga",
+  "status": "PASS",
+  "seconds": 9.581,
+  "error": ""
+ },
+ {
+  "id": "FA23",
+  "name": "All researcher pages render",
+  "expected": "each page renders content; < 2 s per page; 0 script errors; no planner controls anywhere",
+  "actual": "overview 557ms, area 557ms, hotspots 600ms, forecast 600ms, risk 648ms, fdi 559ms, detector 498ms, data 489ms, reports 488ms; errors 0; planner controls on: none",
+  "status": "PASS",
+  "seconds": 6.803,
+  "error": ""
+ },
+ {
+  "id": "FA24",
+  "name": "All public pages render",
+  "expected": "each page renders content; < 2 s per page; 0 script errors",
+  "actual": "overview 578ms, area 547ms, beach 652ms, alerts 554ms, sighting 551ms, hotspots 622ms, risk 602ms; errors 0; planner controls on: none",
+  "status": "PASS",
+  "seconds": 5.572,
+  "error": ""
+ },
+ {
+  "id": "FA25",
+  "name": "Cleanup planner — valid vessel routes",
+  "expected": "every selected site in exactly one trip; ≤ 4 stops per trip; ≤ 4 vessels; routed km < direct km",
+  "actual": "51 sites, 17 trips, each site once true, max stops 4, vessels 4, routed 9622 km vs direct 17536 km (45% saved), 13.4 days, GA 168 ms, arrow markers 55",
+  "status": "PASS",
+  "seconds": 2.043,
+  "error": ""
+ },
+ {
+  "id": "FA26",
+  "name": "Planner per region and per date (fixes baseline \"ALL = 0 sites\")",
+  "expected": "ALL, AS, BOB, IO all give > 0 sites on 27 Oct and 06 Nov",
+  "actual": "{\"10-27 ALL\":43,\"10-27 AS\":20,\"10-27 BOB\":35,\"10-27 IO\":1,\"11-06 ALL\":51,\"11-06 AS\":20,\"11-06 BOB\":31,\"11-06 IO\":1}",
+  "status": "PASS",
+  "seconds": 2.004,
+  "error": ""
+ },
+ {
+  "id": "FA27",
+  "name": "Planner settings change the plan (budget, weights)",
+  "expected": "max sites 20 → ≤ ~20 sites; higher risk weight lowers disturbance",
+  "actual": "default 43 sites; maxSites 20 → 16; disturbance 14.331 → 7.579 with wR 200",
+  "status": "PASS",
+  "seconds": 0.35,
+  "error": ""
+ },
+ {
+  "id": "FA28",
+  "name": "CSV exports download with the selected date/region",
+  "expected": "grid (14,777 rows), hotspots (500), plan, sightings files",
+  "actual": "aquastrat_grid_ALL_2026-11-06.csv 14777 rows; aquastrat_hotspots_ALL_2026-11-06.csv 500 rows; aquastrat_cleanup_plan_ALL_2026-11-06.csv 51 rows; aquastrat_sightings.csv 1 rows",
+  "status": "PASS",
+  "seconds": 0.721,
+  "error": ""
+ },
+ {
+  "id": "FA29",
+  "name": "Printable PDF report",
+  "expected": "report contains date, region stats, hotspots, risk, plan, sources",
+  "actual": "4890 chars; contains AQUA-STRAT, 27, Hotspot, risk, Copernicus; sample PDF saved",
+  "status": "PASS",
+  "seconds": 0.206,
+  "error": ""
+ },
+ {
+  "id": "FA30",
+  "name": "Loading a new daily notebook run (upload zip) switches the app",
+  "expected": "Data page accepts the notebook zip; 33 dates loaded; source = uploaded",
+  "actual": "33 dates; src uploaded; \"\"",
+  "status": "PASS",
+  "seconds": 1.799,
+  "error": ""
+ },
+ {
+  "id": "FA31",
+  "name": "YOLOv8 detector runs offline in the browser — plastic image",
+  "expected": "plastic detected; confidence ≈ PyTorch result (0.83)",
+  "actual": "Plastic detected; top 84% (PyTorch 83%); first run incl. model load 4198 ms",
+  "status": "PASS",
+  "seconds": 5.771,
+  "error": ""
+ },
+ {
+  "id": "FA32",
+  "name": "Detector — image without plastic",
+  "expected": "no detection (same as PyTorch)",
+  "actual": "✓ No plastic detected; 3230 ms",
+  "status": "PASS",
+  "seconds": 3.231,
+  "error": ""
+ },
+ {
+  "id": "FA33",
+  "name": "Confidence slider filters detections",
+  "expected": "raising the threshold never increases the count",
+  "actual": "0.1→1, 0.25→1, 0.5→1, 0.85→0",
+  "status": "PASS",
+  "seconds": 3.837,
+  "error": ""
+ },
+ {
+  "id": "FA34",
+  "name": "Works offline (no internet) — map falls back to bundled coastline",
+  "expected": "app, data, planner and pages work with all network blocked; 0 script errors",
+  "actual": "pages ok, plan 51 sites, script errors 0",
+  "status": "PASS",
+  "seconds": 6.644,
+  "error": ""
+ },
+ {
+  "id": "FA35",
+  "name": "Invalid inputs handled gracefully",
+  "expected": "bad upload file, empty search, out-of-range coords do not crash",
+  "actual": "empty search 0 results; 95,200 → 0; Delhi in study area false; bad upload: \"File needs columns date, grid_id, predicted_density\"; new errors 0",
+  "status": "PASS",
+  "seconds": 1.872,
+  "error": ""
+ },
+ {
+  "id": "FA36",
+  "name": "Session ends on Exit; protected pages need login again",
+  "expected": "after Exit, landing shown and role = PUBLIC on re-entry",
+  "actual": "landing true; role PUBLIC; menu overview,area,beach,alerts,sighting,hotspots,risk",
+  "status": "PASS",
+  "seconds": 0.765,
+  "error": ""
+ },
+ {
+  "id": "FA38",
+  "name": "Stress: 44 rapid page switches with searches while maps animate (regression for defect D-F07)",
+  "expected": "0 script errors",
+  "actual": "44 switches in 13.1 s; script errors 0",
+  "status": "PASS",
+  "seconds": 14.327,
+  "error": ""
+ },
+ {
+  "id": "FA37",
+  "name": "Whole test session — no uncaught script errors",
+  "expected": "0 page errors across every page, role and action above",
+  "actual": "0 errors",
+  "status": "PASS",
+  "seconds": 0,
+  "error": ""
+ }
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "FD01",
+  "name": "Bundled grid equals grid master / risk table (ids, H, W, coordinates)",
+  "expected": "14,777 cells; |ΔH|,|ΔW| ≤ 5e-5 (4-dp rounding); |Δlat| ≤ 5e-5",
+  "actual": "14,777 cells; ΔH 0.0e+00; ΔW 5.0e-05; Δlat 5.0e-05; master total 15,976",
+  "status": "PASS",
+  "seconds": 0.012,
+  "error": ""
+ },
+ {
+  "id": "FD02",
+  "name": "Bundled baseline prediction equals predicted_hotspots_v5.csv",
+  "expected": "max |difference| ≤ 1e-6",
+  "actual": "14,777 cells; max |Δ| 5.0e-07",
+  "status": "PASS",
+  "seconds": 0.003,
+  "error": ""
+ },
+ {
+  "id": "FD03",
+  "name": "Daily inference notebook reproduces the trained v5 output exactly",
+  "expected": "14,777 cells, mean |diff| 0, corr 1.0, '✅ reproduces' printed",
+  "actual": "cells 14777, mean 0.000000, max 0.000000, corr 1.00000; ✅ line present: True",
+  "status": "PASS",
+  "seconds": 0.0,
+  "error": ""
+ },
+ {
+  "id": "FD04",
+  "name": "Real Copernicus Marine physics downloaded for every region and variable",
+  "expected": "logged in; 5 variables × 3 regions = 15 downloads of 46 days",
+  "actual": "login True; 15 variable downloads of 46 days (21 Sep → 05 Nov 2026)",
+  "status": "PASS",
+  "seconds": 0.0,
+  "error": ""
+ },
+ {
+  "id": "FD05",
+  "name": "33 dates × 14,777 cells predicted (24 analysis + 9 forecast physics)",
+  "expected": "487,641 rows; 33 dates 05 Oct → 06 Nov 2026; 24 analysis / 9 forecast",
+  "actual": "487,641 rows; 33 dates 2026-10-05 → 2026-11-06; {'analysis': 24, 'forecast': 9}",
+  "status": "PASS",
+  "seconds": 0.124,
+  "error": ""
+ },
+ {
+  "id": "FD06",
+  "name": "Values in the app equal the notebook's model output for every cell and date",
+  "expected": "all 487,641 values; max |Δ| ≤ 1e-5 (storage precision 1/60000)",
+  "actual": "487,641 values compared; max |Δ| 6.67e-06; mean |Δ| 4.00e-06",
+  "status": "PASS",
+  "seconds": 0.039,
+  "error": ""
+ },
+ {
+  "id": "FD07",
+  "name": "Dynamic proof: every date is a distinct model run (values change day to day)",
+  "expected": "all 32 consecutive date pairs differ",
+  "actual": "cells changed per day: min 65.7%, mean 69.9%, max 74.7%; means 05 Oct / 27 Oct / 06 Nov: AS 0.1480/0.1397/0.1385; BOB 0.1607/0.1541/0.1537; IO 0.1091/0.1084/0.1083",
+  "status": "PASS",
+  "seconds": 0.008,
+  "error": ""
+ },
+ {
+  "id": "FD08",
+  "name": "Dynamic proof: changes come from the model (smooth, physically coherent), not random noise",
+  "expected": "day-to-day correlation high (> 0.95) — persistence of ocean state, no white noise",
+  "actual": "min corr 0.9998, mean 0.9999",
+  "status": "PASS",
+  "seconds": 0.007,
+  "error": ""
+ },
+ {
+  "id": "FD09",
+  "name": "FDI layer equals the FDI notebook's validated cells",
+  "expected": "255 cells; values equal (6-dp)",
+  "actual": "255 cells; max |Δ| 5.0e-07",
+  "status": "PASS",
+  "seconds": 0.003,
+  "error": ""
+ },
+ {
+  "id": "FD10",
+  "name": "Source scan: no random / synthetic value generation in the application code",
+  "expected": "no Math.random / noise / simulation; GA uses fixed seed 42 (deterministic)",
+  "actual": "hits none; seeded GA True",
+  "status": "PASS",
+  "seconds": 0.005,
+  "error": ""
+ },
+ {
+  "id": "FD11",
+  "name": "Every file referenced by index.html exists; only map tiles / optional search go online",
+  "expected": "0 missing local files; online hosts limited to Esri tiles + optional geocoders",
+  "actual": "19 refs, missing none; hosts ['nominatim.openstreetmap.org', 'photon.komoot.io', 'server.arcgisonline.com']",
+  "status": "PASS",
+  "seconds": 0.001,
+  "error": ""
+ },
+ {
+  "id": "FD12",
+  "name": "Trained models shipped with the app (YOLO .pt, LSTM .keras, browser detector)",
+  "expected": "aqua_strat_best_v7.pt, aqua_strat_lstm_v5.keras, browser engine + int8 weights",
+  "actual": "{'aq_engine.js': '3.7 MB', 'ort.wasm.min.js': '0.1 MB', 'aqua_strat_best_v7.pt': '52.0 MB', 'aq_yolov8m_int8.js': '29.1 MB', 'aqua_strat_lstm_v5.keras': '1.0 MB'}",
+  "status": "PASS",
+  "seconds": 0.0,
+  "error": ""
+ }
+]

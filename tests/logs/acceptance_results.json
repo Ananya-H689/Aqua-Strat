@@ -1,0 +1,56 @@
+[
+ {
+  "id": "NF01",
+  "name": "NFR Accuracy — YOLOv8 precision ≥ 0.75 and mAP@50 ≥ 0.70 on the held-out validation set",
+  "expected": "precision ≥ 0.75; mAP@50 ≥ 0.70",
+  "actual": "1540 val images / 2118 objects: precision 0.785, recall 0.659, mAP@50 0.75, mAP@50-95 0.45",
+  "status": "PASS",
+  "seconds": 0.002,
+  "error": ""
+ },
+ {
+  "id": "NF02",
+  "name": "NFR Reliability — LSTM pooled test R² ≥ 0.70",
+  "expected": "pooled R² ≥ 0.70",
+  "actual": "pooled R² 0.7441 (AS 0.732, BOB 0.714, IO 0.481 per region)",
+  "status": "PASS",
+  "seconds": 0.0,
+  "error": ""
+ },
+ {
+  "id": "NF03",
+  "name": "NFR Scalability — ≥ 15,000-cell grid across regions without degradation",
+  "expected": "≥ 15,000 cells (3 regions); every page < 2 s; GA < 1 s",
+  "actual": "15,976 grid cells (14,777 scored ocean cells) in AS/BOB/IO; page render 485–996 ms over 28 page loads; GA 168 ms",
+  "status": "PASS",
+  "seconds": 0.0,
+  "error": ""
+ },
+ {
+  "id": "NF04",
+  "name": "NFR Usability — maps, charts and tables for non-technical users; plain-language public pages",
+  "expected": "every role page captured; public pages use plain status words (Safe / Caution / Avoid) and alerts",
+  "actual": "28 page screenshots across 3 roles; beach statuses + area alerts verified in FA11/FA12",
+  "status": "PASS",
+  "seconds": 0.0,
+  "error": ""
+ },
+ {
+  "id": "NF05",
+  "name": "NFR Resource efficiency — transfer learning / freezing / caching within free-tier GPU; app runs offline on a laptop",
+  "expected": "pre-trained backbone + layer freezing; offline browser inference",
+  "actual": "pre-trained yolov8m.pt True; freeze parameter used True; browser int8 detector + offline mode verified (FA31, FA34)",
+  "status": "PASS",
+  "seconds": 0.0,
+  "error": ""
+ },
+ {
+  "id": "TR01",
+  "name": "Every functional requirement FR1–FR6 is covered by passing tests",
+  "expected": "each FR has ≥ 2 passing tests",
+  "actual": "FR1: 5/5 pass; FR2: 3/3 pass; FR3: 8/8 pass; FR4: 4/4 pass; FR5: 7/7 pass; FR6: 4/4 pass",
+  "status": "PASS",
+  "seconds": 0.0,
+  "error": ""
+ }
+]

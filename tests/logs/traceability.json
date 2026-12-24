@@ -1,0 +1,106 @@
+{
+ "FR1": {
+  "name": "Image classification with box + confidence",
+  "tests": [
+   "BM11",
+   "BA10",
+   "FA31",
+   "FA32",
+   "FA33"
+  ],
+  "pass": [
+   "BM11",
+   "BA10",
+   "FA31",
+   "FA32",
+   "FA33"
+  ]
+ },
+ "FR2": {
+  "name": "Plastic density per grid cell (FDI / detection)",
+  "tests": [
+   "BM01",
+   "FD09",
+   "FD01"
+  ],
+  "pass": [
+   "BM01",
+   "FD09",
+   "FD01"
+  ]
+ },
+ "FR3": {
+  "name": "Forecast per-cell density from time series",
+  "tests": [
+   "BM02",
+   "BM12",
+   "FD03",
+   "FD05",
+   "FD06",
+   "FD07",
+   "FA02",
+   "FA06"
+  ],
+  "pass": [
+   "BM02",
+   "BM12",
+   "FD03",
+   "FD05",
+   "FD06",
+   "FD07",
+   "FA02",
+   "FA06"
+  ]
+ },
+ "FR4": {
+  "name": "Habitat / wildlife risk + Low/Medium/High tiers",
+  "tests": [
+   "BM05",
+   "BM06",
+   "FA03",
+   "FA04"
+  ],
+  "pass": [
+   "BM05",
+   "BM06",
+   "FA03",
+   "FA04"
+  ]
+ },
+ "FR5": {
+  "name": "GA cleanup subset with configurable budget",
+  "tests": [
+   "BM08",
+   "BM09",
+   "FA05",
+   "FA07",
+   "FA25",
+   "FA26",
+   "FA27"
+  ],
+  "pass": [
+   "BM08",
+   "BM09",
+   "FA05",
+   "FA07",
+   "FA25",
+   "FA26",
+   "FA27"
+  ]
+ },
+ "FR6": {
+  "name": "Export maps, CSVs, weights",
+  "tests": [
+   "BA11",
+   "FA28",
+   "FA29",
+   "FD12"
+  ],
+  "pass": [
+   "BA11",
+   "FA28",
+   "FA29",
+   "FD12"
+  ]
+ }
+}

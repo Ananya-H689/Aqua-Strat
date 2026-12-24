@@ -11,3 +11,7 @@ desktop.ini
 copernicusmarine-credentials*
 # local scratch
 aquastrat_daily_predictions_*.zip
+# test run output
+tests/node_modules/
+tests/evidence/
+tests/logs/final_app_run.log

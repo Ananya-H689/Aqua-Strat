@@ -1,0 +1,6 @@
+{
+  "name": "aqua-strat-testing",
+  "private": true,
+  "description": "AQUA-STRAT automated tests (uses the installed Chrome / Edge)",
+  "dependencies": { "playwright-core": "1.63.0" }
+}

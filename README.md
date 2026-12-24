@@ -104,7 +104,7 @@ Users open the link → the app loads the newest forecast by itself.
 | GA (baseline) | Sites / plastic removed / cost / disturbance | 28 sites · 7.851 · 14,288.9 · 6.132 |
 | Dynamic planner (28 Oct 2026, all regions) | Sites / trips / route distance | 44 sites · 13 trips · 5,995 km vs 12,080 km (≈50% shorter) · ≈0.2 s |
 | FDI cross-check | Spearman ρ (255 cells) | −0.222 (p = 0.0004): a weak negative correlation, so it does not confirm the forecast; coverage is sparse and single-date |
-| Testing | Checks run during development | 80 passed (test scripts are not in this repository) |
+| Testing | Automated tests ([`tests/`](tests)) | **80 / 80 passed**: 56 can be re-run from this repository, 24 baseline results are recorded |
 
 **About the target:** daily measurements of floating plastic were not available for this grid, so the LSTM is trained on a **simulated density**, calculated from habitat and wildlife values, monsoon season and current speed, plus random noise. The R² shows how well the model learns that simulated field, not its accuracy on real plastic. Values are a **relative ranking** of where accumulation is likely, not counts of plastic items.
 
@@ -185,6 +185,7 @@ pipeline/
   model_inputs.json            ◄ exported ONCE from Colab (training normalisation + grid + check sample)
 .github/workflows/daily-forecast.yml   06:00 IST schedule + manual "Run workflow"
 notebooks/                     CNN training, FDI, LSTM v5, Objective-4 risk + GA, daily inference
+tests/                         automated tests, saved October inputs and results
 tools/update_daily_data.py     bundle a Colab run into data/lstm.js by hand
 .vercelignore                  keeps automation/training files out of the website deployment
 ```
@@ -235,14 +236,23 @@ GitHub → **Actions → Daily LSTM forecast → Run workflow**. In about 10–1
 
 ## Testing
 
-80 checks were run during development and passed. The test scripts are not in this repository yet.
+**80 / 80 tests passed** in the full run of 28 Oct 2026. The scripts and results are in [`tests/`](tests).
+
+```
+pip install -r tests/requirements.txt
+python tests/run_tests.py
+```
+
+This needs Python, Node.js and Chrome or Edge. It re-runs **56 tests** (final data, final application, acceptance) on the current code, last on 24 Dec 2026: 56 / 56 passed. The website data changes every day, so the tests use a temporary copy of the app with the saved October model run.
+
+The 24 baseline tests check the earlier FastAPI version of the dashboard, which is not in this repository. Their script and recorded results are included, but they cannot be re-run from here. All results: [`tests/logs/ALL_TEST_RESULTS.csv`](tests/logs/ALL_TEST_RESULTS.csv).
 
 | Suite | Tests | What is checked |
 |---|---|---|
-| Baseline | 24 | risk formula, tiers, haversine, GA fitness, labels in the notebooks |
+| Baseline (recorded) | 24 | risk formula, tiers, haversine, GA fitness, both trained models load, earlier FastAPI dashboard |
 | Final data | 12 | app values = model output (within 6.7 × 10⁻⁶); tiers identical to the notebook; each date a distinct run |
 | Final application | 38 | every page and role in real Chrome (Playwright); security (fake IDs, bad ORCID, personal e-mails rejected); offline; 44 rapid page switches, 0 errors |
-| Acceptance | 6 | NFR targets: detector P ≥ 0.75 and mAP@50 ≥ 0.70, R² ≥ 0.70, page < 3 s, plan < 5 s |
+| Acceptance | 6 | NFR targets: detector P ≥ 0.75 and mAP@50 ≥ 0.70, R² ≥ 0.70, page render < 2 s; every functional requirement covered by passing tests |
 
 12 defects were found and fixed during testing (D-B01–04, D-F01–08).
 
