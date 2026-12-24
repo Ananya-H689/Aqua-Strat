@@ -96,17 +96,17 @@ Users open the link → the app loads the newest forecast by itself.
 |---|---|---|
 | YOLOv8m detector | Precision / Recall / mAP@50 / mAP@50-95 | **0.785 / 0.659 / 0.750 / 0.450** (2,118 validation objects) |
 | Detector in browser | Confidence vs PyTorch on the same image | 0.84 vs 0.828; ≈3.6 s per photo, offline |
-| LSTM forecaster | R² (test, 812,735 sequences) | **0.744 overall**; AS 0.732, BOB 0.714, IO 0.481 |
+| LSTM forecaster | R² on simulated density (later 15% of 2025, 812,735 sequences) | **0.744 overall**; AS 0.732, BOB 0.714, IO 0.481 |
 | | MAE / RMSE (pooled) | 0.0206 / 0.0278 |
 | Daily pipeline | Reproduction of trained output | mean \|diff\| = 0, correlation = 1.0 |
 | Hotspots | Accumulation tiers (equal thirds) | Low 4,926 · Medium 4,925 · High 4,926 cells |
 | Ecological risk | Combined risk tiers | Low 13,401 · Medium 688 · High 688 cells |
 | GA (baseline) | Sites / plastic removed / cost / disturbance | 28 sites · 7.851 · 14,288.9 · 6.132 |
 | Dynamic planner (28 Oct 2026, all regions) | Sites / trips / route distance | 44 sites · 13 trips · 5,995 km vs 12,080 km (≈50% shorter) · ≈0.2 s |
-| FDI cross-check | Spearman ρ (255 cells) | −0.222 (p = 0.0004): sparse single-date coverage |
-| Testing | Automated tests | **80 / 80 passed** (Playwright in real Chrome) |
+| FDI cross-check | Spearman ρ (255 cells) | −0.222 (p = 0.0004): a weak negative correlation, so it does not confirm the forecast; coverage is sparse and single-date |
+| Testing | Checks run during development | 80 passed (test scripts are not in this repository) |
 
-The forecasting target is a physics- and ecology-informed density field, so values are a **relative ranking** of where accumulation is likely, not counts of plastic items.
+**About the target:** daily measurements of floating plastic were not available for this grid, so the LSTM is trained on a **simulated density**, calculated from habitat and wildlife values, monsoon season and current speed, plus random noise. The R² shows how well the model learns that simulated field, not its accuracy on real plastic. Values are a **relative ranking** of where accumulation is likely, not counts of plastic items.
 
 ---
 
@@ -235,7 +235,7 @@ GitHub → **Actions → Daily LSTM forecast → Run workflow**. In about 10–1
 
 ## Testing
 
-80 automated tests, all passing:
+80 checks were run during development and passed. The test scripts are not in this repository yet.
 
 | Suite | Tests | What is checked |
 |---|---|---|
@@ -250,7 +250,7 @@ GitHub → **Actions → Daily LSTM forecast → Run workflow**. In about 10–1
 
 ## Limitations and roadmap
 
-- **Forecast target:** a physics- and ecology-informed density (a relative ranking). Next: train on observed data (beach surveys, cleanup records, multi-date satellite composites, MARIDA labels).
+- **Forecast target:** a simulated, formula-based density (a relative ranking), not observed plastic. Habitat and wildlife are used in this density and again in the risk score. Next: train on observed data (beach surveys, cleanup records, multi-date satellite composites, MARIDA labels).
 - **Detector recall 0.659:** mostly underwater and shoreline training images. Next: fine-tune on drone and satellite imagery of floating plastic.
 - **FDI coverage** is sparse (0.1–7.4% of cells). Next: multi-date composites.
 - **Accounts and sightings are per-browser.** Next: a shared backend (see above) and SMS / e-mail alerts.
