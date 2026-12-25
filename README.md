@@ -101,8 +101,9 @@ Users open the link → the app loads the newest forecast by itself.
 | Daily pipeline | Reproduction of trained output | mean \|diff\| = 0, correlation = 1.0 |
 | Hotspots | Accumulation tiers (equal thirds) | Low 4,926 · Medium 4,925 · High 4,926 cells |
 | Ecological risk | Combined risk tiers | Low 13,401 · Medium 688 · High 688 cells |
-| GA (baseline) | Sites / plastic removed / cost / disturbance | 28 sites · 7.851 · 14,288.9 · 6.132 |
-| Dynamic planner (28 Oct 2026, all regions) | Sites / trips / route distance | 44 sites · 13 trips · 5,995 km vs 12,080 km (≈50% shorter) · ≈0.2 s |
+| GA (baseline run used in the paper) | Sites / plastic removed / cost / disturbance | 28 sites · 7.851 · 14,288.9 · 6.132 |
+| Dynamic planner (25 Dec 2026, all regions) | Sites / trips / route distance | 49 sites · 16 trips · 8,320 km vs 15,294 km (≈46% shorter) |
+| Earlier plan (28 Oct 2026, all regions) | Sites / trips / route distance | 44 sites · 13 trips · 5,995 km vs 12,080 km (≈50% shorter) · ≈0.2 s |
 | FDI cross-check | Spearman ρ (255 cells) | −0.222 (p = 0.0004): a weak negative correlation, so it does not confirm the forecast; coverage is sparse and single-date |
 | Testing | Automated tests ([`tests/`](tests)) | **80 / 80 passed**: 56 can be re-run from this repository, 24 baseline results are recorded |
 
