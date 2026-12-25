@@ -276,4 +276,4 @@ The 24 baseline tests check the earlier FastAPI version of the dashboard, which 
 - TrashCan 1.0, Trash-ICRA19 and SeaClear marine-debris datasets
 - Ultralytics YOLOv8, TensorFlow/Keras, ONNX Runtime Web, Leaflet, Esri basemaps
 
-Research output: the paper *"AQUA-STRAT: An Ecosystem-Aware Decision Support System for Marine Plastic Intervention Planning"* is under review at five international conferences, and a provisional patent specification has been submitted through the institute.
+Research output: the paper *"AQUA-STRAT: An Ecosystem-Aware Decision Support System for Marine Plastic Intervention Planning"* was accepted and presented at ICIDA 2026 (Springer LNNS).
